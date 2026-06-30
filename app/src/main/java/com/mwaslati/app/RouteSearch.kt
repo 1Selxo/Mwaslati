@@ -2,52 +2,143 @@ package com.mwaslati.app
 
 import java.text.Normalizer
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.min
 
 object RouteSearch {
+    private val arabicLocale = Locale.forLanguageTag("ar")
     private val marks = Regex("[\\u064B-\\u065F\\u0670]")
-    private val punctuation = Regex("[^\\p{L}\\p{N}�]+")
+    private val punctuation = Regex("[^\\p{L}\\p{N}\\uFFFD]+")
     private val stopSeparator = Regex("\\s*[.،؛|]\\s*|\\s+-\\s+|\\s+←\\s+|\\s+->\\s+")
 
     fun normalize(value: String): String = Normalizer.normalize(value, Normalizer.Form.NFKC)
-        .lowercase(Locale("ar"))
+        .lowercase(arabicLocale)
         .replace(marks, "")
         .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
         .replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
         .replace(punctuation, " ")
         .trim()
 
-    fun browse(lines: List<RouteLine>, query: String): List<RouteLine> {
-        val q = normalize(query)
-        if (q.isBlank()) return lines
-        return lines.filter { matches(it.searchable, q) }
+    class SearchIndex(lines: List<RouteLine>) {
+        private val entries = lines.map { line ->
+            RouteEntry(
+                route = line,
+                number = normalize(line.number),
+                searchable = normalize(line.searchable),
+                path = normalize("${line.start} ${line.path} ${line.end}"),
+                start = normalize(line.start),
+                end = normalize(line.end),
+            )
+        }
+
+        fun browse(query: String, limit: Int = 120): List<RouteLine> {
+            val normalizedQuery = normalize(query)
+            if (normalizedQuery.isBlank()) return entries.map { it.route }
+
+            return entries.asSequence()
+                .mapNotNull { entry ->
+                    val score = browseScore(entry, normalizedQuery)
+                    if (score == 0) null else ScoredRoute(entry, score)
+                }
+                .sortedWith(compareByDescending<ScoredRoute> { it.score }.thenBy { it.routeOrder })
+                .take(limit)
+                .map { it.entry.route }
+                .toList()
+        }
+
+        fun recommend(from: String, to: String, limit: Int = 80): List<RouteLine> {
+            val fromQuery = normalize(from)
+            val toQuery = normalize(to)
+            if (fromQuery.isBlank() || toQuery.isBlank()) return emptyList()
+
+            return entries.asSequence()
+                .mapNotNull { entry ->
+                    val fromScore = matchScoreNormalized(entry.path, fromQuery)
+                    val toScore = matchScoreNormalized(entry.path, toQuery)
+                    if (fromScore == 0 || toScore == 0) null else {
+                        val startBonus = if (matchScoreNormalized(entry.start, fromQuery) > 0) 4 else 0
+                        val endBonus = if (matchScoreNormalized(entry.end, toQuery) > 0) 4 else 0
+                        val orderBonus = looseIndex(entry.path, fromQuery) <= looseIndex(entry.path, toQuery)
+                        ScoredRoute(entry, fromScore + toScore + startBonus + endBonus + if (orderBonus) 3 else 0)
+                    }
+                }
+                .sortedWith(compareByDescending<ScoredRoute> { it.score }.thenBy { it.routeOrder })
+                .take(limit)
+                .map { it.entry.route }
+                .toList()
+        }
     }
 
-    fun recommend(lines: List<RouteLine>, from: String, to: String): List<RouteLine> {
-        val fromQuery = normalize(from)
-        val toQuery = normalize(to)
-        if (fromQuery.isBlank() || toQuery.isBlank()) return emptyList()
+    class PlaceIndex(lines: List<RouteLine>) {
+        private val entries = buildPlaceEntries(lines)
 
-        return lines.mapNotNull { line ->
-            val path = normalize("${line.start} ${line.path} ${line.end}")
-            val fromScore = matchScore(path, fromQuery)
-            val toScore = matchScore(path, toQuery)
-            if (fromScore == 0 || toScore == 0) null else {
-                val startBonus = if (matches(line.start, fromQuery)) 4 else 0
-                val endBonus = if (matches(line.end, toQuery)) 4 else 0
-                val orderBonus = looseIndex(path, fromQuery) <= looseIndex(path, toQuery)
-                line to (fromScore + toScore + startBonus + endBonus + if (orderBonus) 3 else 0)
+        fun suggest(query: String, limit: Int = 12): List<String> {
+            val normalizedQuery = normalize(query)
+            if (normalizedQuery.isBlank()) return emptyList()
+
+            return entries.asSequence()
+                .mapNotNull { entry ->
+                    val score = placeScore(entry, normalizedQuery)
+                    if (score == 0) null else entry to score
+                }
+                .sortedWith(compareByDescending<Pair<PlaceEntry, Int>> { it.second }.thenBy { it.first.display.length })
+                .take(limit)
+                .map { it.first.display }
+                .toList()
+        }
+    }
+
+    fun browse(lines: List<RouteLine>, query: String): List<RouteLine> = SearchIndex(lines).browse(query)
+
+    fun recommend(lines: List<RouteLine>, from: String, to: String): List<RouteLine> =
+        SearchIndex(lines).recommend(from, to)
+
+    fun placeSuggestions(lines: List<RouteLine>): List<String> = buildPlaceEntries(lines).map { it.display }
+
+    fun suggestPlaces(places: List<String>, query: String, limit: Int = 18): List<String> {
+        val entries = places.mapNotNull { place ->
+            val normalized = normalize(place)
+            if (normalized.length < 2) null else PlaceEntry(place, normalized, normalized.words())
+        }
+        val normalizedQuery = normalize(query)
+        if (normalizedQuery.isBlank()) return emptyList()
+        return entries.asSequence()
+            .mapNotNull { entry ->
+                val score = placeScore(entry, normalizedQuery)
+                if (score == 0) null else entry to score
             }
-        }.sortedByDescending { it.second }.map { it.first }.take(80)
+            .sortedWith(compareByDescending<Pair<PlaceEntry, Int>> { it.second }.thenBy { it.first.display.length })
+            .take(limit)
+            .map { it.first.display }
+            .toList()
     }
 
-    fun placeSuggestions(lines: List<RouteLine>): List<String> {
-        val suggestions = linkedMapOf<String, String>()
+    private fun browseScore(entry: RouteEntry, query: String): Int {
+        val numericQuery = query.all { it.isDigit() }
+        if (numericQuery && entry.number == query) return 1000
+        if (numericQuery && entry.number.startsWith(query)) return 900
+        val textScore = matchScoreNormalized(entry.searchable, query)
+        return if (textScore == 0) 0 else 100 + textScore
+    }
+
+    private fun placeScore(entry: PlaceEntry, query: String): Int = when {
+        entry.normalized == query -> 500
+        entry.normalized.startsWith(query) -> 450
+        entry.words.any { it.startsWith(query) } -> 400
+        entry.normalized.contains(query) -> 350
+        query.length >= 3 -> matchScoreWords(entry.words, query).let { if (it == 0) 0 else 250 + it }
+        else -> 0
+    }
+
+    private fun buildPlaceEntries(lines: List<RouteLine>): List<PlaceEntry> {
+        val suggestions = linkedMapOf<String, PlaceEntry>()
 
         fun addPlace(value: String) {
             val cleaned = value.trim(' ', '.', '،', '؛', '-', '|')
-            val key = normalize(cleaned)
-            if (key.length >= 2 && key !in suggestions) suggestions[key] = cleaned
+            val normalized = normalize(cleaned)
+            if (normalized.length >= 2 && normalized !in suggestions) {
+                suggestions[normalized] = PlaceEntry(cleaned, normalized, normalized.words())
+            }
         }
 
         lines.forEach { line ->
@@ -60,55 +151,45 @@ object RouteSearch {
         return suggestions.values.toList()
     }
 
-    fun suggestPlaces(places: List<String>, query: String, limit: Int = 18): List<String> {
-        val normalizedQuery = normalize(query)
-        if (normalizedQuery.isBlank()) return emptyList()
-
-        return places.mapNotNull { place ->
-            val normalizedPlace = normalize(place)
-            val fuzzyScore = matchScore(place, normalizedQuery)
-            val score = when {
-                normalizedPlace == normalizedQuery -> 500
-                normalizedPlace.startsWith(normalizedQuery) -> 450
-                normalizedPlace.split(' ').any { it.startsWith(normalizedQuery) } -> 400
-                normalizedPlace.contains(normalizedQuery) -> 350
-                fuzzyScore > 0 -> 250 + fuzzyScore
-                else -> null
-            }
-            score?.let { place to it }
-        }.sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first.length })
-            .take(limit)
-            .map { it.first }
-    }
-
     private fun splitPlaces(value: String): List<String> =
         value.split(stopSeparator).map { it.trim() }.filter { it.length > 1 }
 
     private fun looseIndex(text: String, query: String): Int {
-        val first = query.split(' ').firstOrNull { it.length > 1 } ?: return Int.MAX_VALUE
+        val first = query.words().firstOrNull { it.length > 1 } ?: return Int.MAX_VALUE
         return text.indexOf(first).let { if (it < 0) Int.MAX_VALUE else it }
     }
 
-    private fun matchScore(text: String, query: String): Int {
-        val normalizedText = normalize(text)
-        if (normalizedText.contains(query)) return 10
-        val queryWords = query.split(' ').filter { it.length > 1 }
+    private fun matchScoreNormalized(normalizedText: String, normalizedQuery: String): Int {
+        if (normalizedText.contains(normalizedQuery)) return 10
+        return matchScoreWords(normalizedText.words(), normalizedQuery)
+    }
+
+    private fun matchScoreWords(words: List<String>, query: String): Int {
+        val queryWords = query.words().filter { it.length > 1 }
         if (queryWords.isEmpty()) return 0
-        val hits = queryWords.count { queryWord -> wordMatches(normalizedText, queryWord) }
+        val hits = queryWords.count { queryWord -> wordMatches(words, queryWord) }
         return if (hits == queryWords.size) 4 + hits else 0
     }
 
-    private fun matches(text: String, normalizedQuery: String): Boolean =
-        matchScore(text, normalize(normalizedQuery)) > 0
-
-    private fun wordMatches(text: String, query: String): Boolean {
-        val cleanQuery = query.replace("�", "")
-        return text.split(' ').any { candidate ->
-            val cleanCandidate = candidate.replace("�", "")
-            cleanCandidate.contains(cleanQuery) || cleanQuery.contains(cleanCandidate) ||
-                levenshtein(cleanCandidate, cleanQuery) <= min(2, (cleanQuery.length / 3).coerceAtLeast(1))
+    private fun wordMatches(words: List<String>, query: String): Boolean {
+        val cleanQuery = query.replace("\uFFFD", "")
+        if (cleanQuery.isBlank()) return false
+        return words.any { candidate ->
+            val cleanCandidate = candidate.replace("\uFFFD", "")
+            cleanCandidate.contains(cleanQuery) ||
+                (cleanCandidate.length >= 3 && cleanQuery.contains(cleanCandidate)) ||
+                isCloseMatch(cleanCandidate, cleanQuery)
         }
     }
+
+    private fun isCloseMatch(candidate: String, query: String): Boolean {
+        if (candidate.length < 3 || query.length < 3) return false
+        val maxDistance = min(2, (query.length / 3).coerceAtLeast(1))
+        if (abs(candidate.length - query.length) > maxDistance) return false
+        return levenshtein(candidate, query) <= maxDistance
+    }
+
+    private fun String.words(): List<String> = split(' ').filter { it.isNotBlank() }
 
     private fun levenshtein(a: String, b: String): Int {
         if (a.isEmpty()) return b.length
@@ -127,5 +208,24 @@ object RouteSearch {
             previous = current
         }
         return previous[b.length]
+    }
+
+    private data class RouteEntry(
+        val route: RouteLine,
+        val number: String,
+        val searchable: String,
+        val path: String,
+        val start: String,
+        val end: String,
+    )
+
+    private data class PlaceEntry(
+        val display: String,
+        val normalized: String,
+        val words: List<String>,
+    )
+
+    private data class ScoredRoute(val entry: RouteEntry, val score: Int) {
+        val routeOrder: Int = entry.route.sourceRow
     }
 }

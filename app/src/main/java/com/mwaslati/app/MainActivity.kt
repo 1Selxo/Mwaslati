@@ -12,6 +12,8 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
@@ -44,7 +46,12 @@ class MainActivity : Activity(), LocationListener {
     private lateinit var toInput: AutoCompleteTextView
     private lateinit var resultsLabel: TextView
     private lateinit var mapStatus: TextView
-    private lateinit var placeSuggestions: List<String>
+    private lateinit var mapFrame: LinearLayout
+    private lateinit var routeSearch: RouteSearch.SearchIndex
+    private lateinit var placeIndex: RouteSearch.PlaceIndex
+    private val searchHandler = Handler(Looper.getMainLooper())
+    private var browseSearchRunnable: Runnable? = null
+    private var planSearchRunnable: Runnable? = null
     private var mapReady = false
     private var pendingRoute: RouteLine? = null
     private lateinit var stationsJson: String
@@ -63,7 +70,8 @@ class MainActivity : Activity(), LocationListener {
         val json = assets.open("routes.json").bufferedReader().use { it.readText() }
         val array = JSONArray(json)
         repeat(array.length()) { allRoutes += RouteLine.fromJson(array.getJSONObject(it)) }
-        placeSuggestions = RouteSearch.placeSuggestions(allRoutes)
+        routeSearch = RouteSearch.SearchIndex(allRoutes)
+        placeIndex = RouteSearch.PlaceIndex(allRoutes)
         stationsJson = assets.open("stations.json").bufferedReader().use { it.readText() }
     }
 
@@ -81,8 +89,10 @@ class MainActivity : Activity(), LocationListener {
             searchInput = input("ابحث برقم الخط أو المنطقة")
             addView(searchInput)
             searchInput.addTextChangedListener(SimpleTextWatcher {
-                showResults(RouteSearch.browse(allRoutes, it))
+                scheduleBrowseSearch(it)
+                updateSearchMode()
             })
+            searchInput.setOnFocusChangeListener { _, _ -> updateSearchMode() }
         }
         root.addView(browsePanel)
 
@@ -100,7 +110,7 @@ class MainActivity : Activity(), LocationListener {
             val locate = actionButton("استخدم موقعي", false).apply { setOnClickListener { requestCurrentLocation() } }
             val recommend = actionButton("اقترح الخطوط", true).apply {
                 setOnClickListener {
-                    val matches = RouteSearch.recommend(allRoutes, fromInput.text.toString(), toInput.text.toString())
+                    val matches = routeSearch.recommend(fromInput.text.toString(), toInput.text.toString())
                     showResults(matches)
                     if (matches.isEmpty()) Toast.makeText(this@MainActivity, "جرّب اسم منطقة أو محطة أقرب", Toast.LENGTH_SHORT).show()
                 }
@@ -111,7 +121,7 @@ class MainActivity : Activity(), LocationListener {
         }
         root.addView(planPanel)
 
-        val mapFrame = LinearLayout(this).apply {
+        mapFrame = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.WHITE)
             webView = WebView(this@MainActivity)
@@ -141,7 +151,11 @@ class MainActivity : Activity(), LocationListener {
             divider = null
             clipToPadding = false
             setPadding(0, 0, 0, dp(8))
-            setOnItemClickListener { _, _, position, _ -> selectRoute(this@MainActivity.adapter.getItem(position)) }
+            setOnItemClickListener { _, _, position, _ ->
+                searchInput.clearFocus()
+                if (::mapFrame.isInitialized) mapFrame.visibility = View.VISIBLE
+                selectRoute(this@MainActivity.adapter.getItem(position))
+            }
         }
         root.addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.08f))
         return root
@@ -213,7 +227,8 @@ class MainActivity : Activity(), LocationListener {
         planPanel.visibility = View.GONE
         styleTab(browseButton, true)
         styleTab(planButton, false)
-        showResults(RouteSearch.browse(allRoutes, searchInput.text.toString()))
+        showResults(routeSearch.browse(searchInput.text.toString()))
+        updateSearchMode()
     }
 
     private fun showPlan() {
@@ -221,6 +236,7 @@ class MainActivity : Activity(), LocationListener {
         planPanel.visibility = View.VISIBLE
         styleTab(browseButton, false)
         styleTab(planButton, true)
+        if (::mapFrame.isInitialized) mapFrame.visibility = View.VISIBLE
     }
 
     private fun showResults(routes: List<RouteLine>) {
@@ -228,12 +244,31 @@ class MainActivity : Activity(), LocationListener {
         resultsLabel.text = if (routes.isEmpty()) "لا توجد نتائج" else "${routes.size} خط"
     }
 
+    private fun scheduleBrowseSearch(query: String) {
+        browseSearchRunnable?.let { searchHandler.removeCallbacks(it) }
+        val delay = if (query.isBlank()) 0L else 120L
+        browseSearchRunnable = Runnable { showResults(routeSearch.browse(query)) }
+        searchHandler.postDelayed(browseSearchRunnable!!, delay)
+    }
+
+    private fun schedulePlanRecommendations() {
+        planSearchRunnable?.let { searchHandler.removeCallbacks(it) }
+        planSearchRunnable = Runnable { refreshPlanRecommendations() }
+        searchHandler.postDelayed(planSearchRunnable!!, 140L)
+    }
+
+    private fun updateSearchMode() {
+        if (!::mapFrame.isInitialized || !::browsePanel.isInitialized || browsePanel.visibility != View.VISIBLE) return
+        val query = searchInput.text?.toString().orEmpty()
+        mapFrame.visibility = if (searchInput.hasFocus() || query.isNotBlank()) View.GONE else View.VISIBLE
+    }
+
     private fun refreshPlanRecommendations() {
         if (!::fromInput.isInitialized || !::toInput.isInitialized) return
         val from = fromInput.text.toString()
         val to = toInput.text.toString()
         if (from.isNotBlank() && to.isNotBlank()) {
-            showResults(RouteSearch.recommend(allRoutes, from, to))
+            showResults(routeSearch.recommend(from, to))
         }
     }
 
@@ -261,15 +296,15 @@ class MainActivity : Activity(), LocationListener {
         background = rounded(Color.WHITE, Color.rgb(219, 225, 222), 14)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48))
         addTextChangedListener(SimpleTextWatcher { query ->
-            val suggestions = RouteSearch.suggestPlaces(placeSuggestions, query)
+            val suggestions = placeIndex.suggest(query)
             suggestionsAdapter.submit(suggestions)
             if (hasFocus() && query.isNotBlank() && suggestions.isNotEmpty()) post { showDropDown() }
-            refreshPlanRecommendations()
+            schedulePlanRecommendations()
         })
         setOnFocusChangeListener { _, hasFocus ->
             val query = text?.toString().orEmpty()
             if (hasFocus && query.isNotBlank()) {
-                val suggestions = RouteSearch.suggestPlaces(placeSuggestions, query)
+                val suggestions = placeIndex.suggest(query)
                 suggestionsAdapter.submit(suggestions)
                 if (suggestions.isNotEmpty()) post { showDropDown() }
             }
