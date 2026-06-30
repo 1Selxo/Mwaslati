@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body, #map { height: 100%; margin: 0; background: #e8efec; }
+    body { font-family: sans-serif; }
+    .leaflet-control-attribution { font-size: 9px; }
+    .route-label { color:#172a3a; font-weight:700; min-width:120px; text-align:right; }
+    #loading { position:absolute; z-index:999; top:12px; left:50%; transform:translateX(-50%);
+      background:rgba(255,255,255,.94); color:#075e56; border-radius:18px; padding:8px 14px;
+      box-shadow:0 3px 14px rgba(0,0,0,.14); font-size:12px; display:none; }
+  </style>
+</head>
+<body>
+  <div id="map"></div><div id="loading">جاري البحث عن المحطات...</div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map', { zoomControl: false }).setView([30.0444, 31.2357], 10.5);
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    let routeLayer = L.layerGroup().addTo(map), userMarker;
+    let stations = [];
+    let lastGeocodeRequest = 0;
+    const status = message => { if (window.Mwaslati) window.Mwaslati.onMapStatus(message); };
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    function setStations(value) { stations = Array.isArray(value) ? value : []; }
+
+    function stationKey(value) {
+      return (value || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي')
+        .replace(/(موقف|محطة|اتوبيسات|اتوبيس|اوتوبيس|ميني|باص|عام|الجديد|الرئيسي)/g, '')
+        .replace(/[^\u0600-\u06ff0-9a-z]/g, '');
+    }
+
+    function knownStation(name) {
+      const key = stationKey(name);
+      if (key.length < 3) return null;
+      return stations.find(station => [station.name, ...(station.aliases || [])].some(alias => {
+        const aliasKey = stationKey(alias);
+        return aliasKey === key || aliasKey.includes(key) || key.includes(aliasKey);
+      })) || null;
+    }
+
+    function stopNames(route) {
+      const middle = route.path.split(/\s+[.،]\s+|[.،]/).map(x => x.trim()).filter(x => x.length > 2);
+      const maxMiddleStops = 14;
+      const spaced = middle.length <= maxMiddleStops ? middle : middle.filter((_, i) => i % Math.ceil(middle.length / maxMiddleStops) === 0);
+      return [...new Set([route.start, ...spaced.slice(0, maxMiddleStops), route.end].filter(Boolean))];
+    }
+
+    async function throttleGeocoder() {
+      const elapsed = Date.now() - lastGeocodeRequest;
+      if (elapsed < 1050) await wait(1050 - elapsed);
+      lastGeocodeRequest = Date.now();
+    }
+
+    async function geocode(name) {
+      const known = knownStation(name);
+      if (known && known.latitude != null && known.longitude != null) {
+        return { lat:+known.latitude, lon:+known.longitude, name, mapsUrl:(known.links || [])[0] };
+      }
+      const cacheKey = 'geo:' + name;
+      try { const saved = localStorage.getItem(cacheKey); if (saved) return JSON.parse(saved); } catch (_) {}
+      const query = name.replace(/�/g, '').replace(/\s*\.\s*/g, ' ') + '، القاهرة، مصر';
+      try {
+        await throttleGeocoder();
+        const response = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=eg&q=' + encodeURIComponent(query), { headers: { 'Accept-Language': 'ar,en' } });
+        const data = await response.json();
+        if (!data.length) return null;
+        const result = { lat: +data[0].lat, lon: +data[0].lon, name, mapsUrl:known ? (known.links || [])[0] : null };
+        try { localStorage.setItem(cacheKey, JSON.stringify(result)); } catch (_) {}
+        return result;
+      } catch (_) { return null; }
+    }
+
+    async function streetGeometry(points) {
+      if (points.length < 2) return null;
+      const coordinates = points.map(point => `${point.lon.toFixed(6)},${point.lat.toFixed(6)}`).join(';');
+      const cacheKey = 'street-route:' + coordinates;
+      try {
+        const saved = localStorage.getItem(cacheKey);
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson&steps=false&alternatives=false&continue_straight=false`;
+        const response = await fetch(url);
+        if (!response.ok) return null;
+        const data = await response.json();
+        const geometry = data.routes && data.routes[0] && data.routes[0].geometry;
+        const routeCoordinates = geometry && geometry.coordinates;
+        if (!Array.isArray(routeCoordinates) || routeCoordinates.length < 2) return null;
+        const latLngs = routeCoordinates.map(([lon, lat]) => [lat, lon]);
+        try { localStorage.setItem(cacheKey, JSON.stringify(latLngs)); } catch (_) {}
+        return latLngs;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function showRoute(route) {
+      routeLayer.clearLayers();
+      document.getElementById('loading').style.display = 'block';
+      const names = stopNames(route), points = [];
+      for (let i = 0; i < names.length; i++) {
+        status(`جاري تحديد محطات خط ${route.number} (${i + 1}/${names.length})`);
+        const point = await geocode(names[i]);
+        if (point) points.push(point);
+      }
+      document.getElementById('loading').style.display = 'none';
+      points.forEach((point, index) => {
+        const marker = L.circleMarker([point.lat, point.lon], {
+          radius: index === 0 || index === points.length - 1 ? 8 : 5,
+          color: '#ffffff', weight: 2, fillColor: index === 0 ? '#087f73' : index === points.length - 1 ? '#d66a3a' : '#172a3a', fillOpacity: 1
+        }).bindPopup(`<div class="route-label">${point.name}${point.mapsUrl ? `<br><a href="${point.mapsUrl}">فتح الموقع الدقيق</a>` : ''}</div>`);
+        routeLayer.addLayer(marker);
+      });
+      if (points.length > 1) {
+        status(`جاري رسم مسار الشوارع لخط ${route.number}...`);
+        const streetLatLngs = await streetGeometry(points);
+        const linePoints = streetLatLngs || points.map(p => [p.lat, p.lon]);
+        const casing = L.polyline(linePoints, { color:'#ffffff', weight:9, opacity:.78, lineCap:'round', lineJoin:'round' });
+        const line = L.polyline(linePoints, { color:'#087f73', weight:5, opacity:.92, lineCap:'round', lineJoin:'round' });
+        routeLayer.addLayer(casing);
+        routeLayer.addLayer(line);
+        map.fitBounds(line.getBounds(), { padding:[35,35] });
+        status(`خط ${route.number} • ${route.start} ← ${route.end}`);
+      } else if (points.length === 1) {
+        map.setView([points[0].lat, points[0].lon], 14); status(`تم العثور على محطة واحدة لخط ${route.number}`);
+      } else status(`تعذر تحديد محطات خط ${route.number} على الخريطة`);
+    }
+
+    async function showUserLocation(lat, lon) {
+      if (userMarker) map.removeLayer(userMarker);
+      userMarker = L.circleMarker([lat, lon], { radius:9, color:'#fff', weight:3, fillColor:'#1677ff', fillOpacity:1 }).addTo(map).bindPopup('موقعك الحالي');
+      map.setView([lat, lon], 14);
+      try {
+        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=16`, { headers:{'Accept-Language':'ar,en'} });
+        const data = await response.json();
+        const a = data.address || {}, label = a.suburb || a.neighbourhood || a.road || a.city_district || data.display_name;
+        if (window.Mwaslati) window.Mwaslati.onReverseGeocoded(label || `${lat.toFixed(5)}, ${lon.toFixed(5)}`);
+      } catch (_) { if (window.Mwaslati) window.Mwaslati.onReverseGeocoded(`${lat.toFixed(5)}, ${lon.toFixed(5)}`); }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "station-1",
+    "name": "موقف اتوبيس عبد المنعم رياض",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/m5HsUrdsT56kJuRe9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "station-2",
+    "name": "موقف عبد المنعم رياض ٢",
+    "aliases": [
+      "October station"
+    ],
+    "links": [
+      "https://maps.app.goo.gl/hFvCjJ9hzSX4AxGDA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "station-3",
+    "name": "موقف احمد حلمى",
+    "aliases": [],
+    "links": [
+      "https://goo.gl/maps/ci9JEYeng1RRFiEa8"
+    ],
+    "latitude": 30.06438888888889,
+    "longitude": 31.245972222222225,
+    "sourceRows": [
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "id": "station-4",
+    "name": "العتبة ( الجمهورية )",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/hdXQyToeatsYGRav9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      10,
+      11
+    ]
+  },
+  {
+    "id": "station-5",
+    "name": "Attaba Garage موقف العتبة (الجراج )",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/v9zKRq3kfSVDDz537"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      12,
+      13
+    ]
+  },
+  {
+    "id": "station-6",
+    "name": "محطة اتوبيس الدراسة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/zFUANENyKFq5qiq3A"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      14,
+      15
+    ]
+  },
+  {
+    "id": "station-7",
+    "name": "موقف اتوبيس العباسية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/g1MqGLAug9jG6gn19"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      16,
+      17
+    ]
+  },
+  {
+    "id": "station-8",
+    "name": "موقف اتوبيس حدائق القبة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/NYxQXxuVuELhaq7H6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      18,
+      19
+    ]
+  },
+  {
+    "id": "station-9",
+    "name": "محطة اتوبيس مدينتي (خط سرايا القبة)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/HbtQUKtt7e66BTsB6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      20,
+      21
+    ]
+  },
+  {
+    "id": "station-10",
+    "name": "موقف اتوبيس قسم الحدائق",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/3ASMUAnmnUMLu1xr9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      22,
+      23
+    ]
+  },
+  {
+    "id": "station-11",
+    "name": "موقف الاميرية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/aWpxVxFhJpfPHiTg6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      24,
+      25
+    ]
+  },
+  {
+    "id": "station-12",
+    "name": "مسلة جديدة (المطرية)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/WqKMV6yfagiCNr5V8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      26,
+      27
+    ]
+  },
+  {
+    "id": "station-13",
+    "name": "عرب الطوايلة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/bgpmKbpm4FAh7Yj37"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      28,
+      29
+    ]
+  },
+  {
+    "id": "station-14",
+    "name": "موقف اتوبيس عين شمس",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/xGh4YuELXtqHkbsFA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      30,
+      31
+    ]
+  },
+  {
+    "id": "station-15",
+    "name": "موقف اوتوبيس مساكن عين شمس",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/seqcgpjLYN4nfFXJ6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      32,
+      33
+    ]
+  },
+  {
+    "id": "station-16",
+    "name": "النزهة الجديدة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/6uMXz7VybJfpGPcJ7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      34,
+      35
+    ]
+  },
+  {
+    "id": "station-17",
+    "name": "موقف ميدان الحجاز",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/zwBvbtgU3hBsix9A7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      36,
+      37
+    ]
+  },
+  {
+    "id": "station-18",
+    "name": "موقف ألف مسكن",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/xAsN7DKHrFdxsQky9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      38,
+      39
+    ]
+  },
+  {
+    "id": "station-19",
+    "name": "موقف اول عباس",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/nZDNWVz1qdHVE7X96"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      40,
+      41
+    ]
+  },
+  {
+    "id": "station-20",
+    "name": "موقف اتوبيس ألماظة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/DKpLLixBArThsm8F7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      42,
+      43
+    ]
+  },
+  {
+    "id": "station-21",
+    "name": "موقف ميني باص مساكن الشروق - مدينه نصر",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/PK6Aeqz5qUZE1yJt7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      44,
+      45
+    ]
+  },
+  {
+    "id": "station-22",
+    "name": "موقف اتوبيس التبة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/H9KDBLMUZ9ETBNWE6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      46,
+      47
+    ]
+  },
+  {
+    "id": "station-23",
+    "name": "موقف الحي السابع (مدينة نصر)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/k7Jb5QPEUd6GXiZAA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      48,
+      49
+    ]
+  },
+  {
+    "id": "station-24",
+    "name": "موقف الحي العاشر",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/jYEC7Vt41gZM3s7s9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      50,
+      51
+    ]
+  },
+  {
+    "id": "station-25",
+    "name": "موقف زهراء مدينة نصر",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/GkSmBXu7nRcD5t8Q7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      52,
+      53
+    ]
+  },
+  {
+    "id": "station-26",
+    "name": "موقف اتوبيس عزبة الهجانة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/jxpVxFxTntFknoHb9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      54,
+      55
+    ]
+  },
+  {
+    "id": "station-27",
+    "name": "موقف التجمع الأول",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/xNXjRqJVHzTou8acA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      56,
+      57
+    ]
+  },
+  {
+    "id": "station-28",
+    "name": "موقف اتوبيس اللوتس ( التجمع الخامس)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/YesohV8CXQ8HchEe9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      58,
+      59
+    ]
+  },
+  {
+    "id": "station-29",
+    "name": "موقف اتوبيسات الجامعة الأمريكية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/QFW5hsnZPuzffz8H6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      60,
+      61
+    ]
+  },
+  {
+    "id": "station-30",
+    "name": "التجمع الثالث",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/mXZ3W8bHwRErkxE76"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      62,
+      63
+    ]
+  },
+  {
+    "id": "station-31",
+    "name": "موقف اتوبيسات القطامية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/hcZacTfTWxpnZT9B7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      64,
+      65
+    ]
+  },
+  {
+    "id": "station-32",
+    "name": "موقف اوتوبيسات المقطم",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/V32QiE5tAHq2v73Q8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      66,
+      67
+    ]
+  },
+  {
+    "id": "station-33",
+    "name": "موقف اتوبيس عام مدينة بدر",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/KMBj87sn2C94JHv38"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      68,
+      69
+    ]
+  },
+  {
+    "id": "station-34",
+    "name": "موقف اتوبيس مدينة السلام اسبيكو",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/iqen23vTfDyXTgicA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      70,
+      71
+    ]
+  },
+  {
+    "id": "station-35",
+    "name": "موقف أتوبيس سوق العبور",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/LC7ZRyd2WgZ4vXcE9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      72,
+      73
+    ]
+  },
+  {
+    "id": "station-36",
+    "name": "موقف اتوبيس الهايكستب ( احمد جلال )",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/CzLv3x77CbyTrK2K7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      74,
+      75
+    ]
+  },
+  {
+    "id": "station-37",
+    "name": "موقف اتوبيس مطار القاهرة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/pXsh68jhbHpNaCkQ7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      76,
+      77
+    ]
+  },
+  {
+    "id": "station-38",
+    "name": "موقف أوتوبيسات مساكن شيراتون",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/53JJiWjBNER8ytix8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      78,
+      79
+    ]
+  },
+  {
+    "id": "station-39",
+    "name": "محطة مشير احمد اسماعيل (شيراتون)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/FCKwdBmojpQrLHao7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      80,
+      81
+    ]
+  },
+  {
+    "id": "station-40",
+    "name": "موقف اتوبيس كفر الشرفا",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/rwJpTTYRFEfxc61s5"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      82,
+      83
+    ]
+  },
+  {
+    "id": "station-41",
+    "name": "موقف المرج الجديدة ( التجمع الخامس)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/jNsaER5MRzenQyMn6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      84,
+      85
+    ]
+  },
+  {
+    "id": "station-42",
+    "name": "موقف الاقاليم بالمرج",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/obSj2KQVFkeZBxPj7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      86,
+      87
+    ]
+  },
+  {
+    "id": "station-43",
+    "name": "موقف الخصوص الجديد",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/Wr4gpeGQCecnjCdZ8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      88,
+      89
+    ]
+  },
+  {
+    "id": "station-44",
+    "name": "موقف أبو الريش",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/zDfAkdpUQjx2nbfP6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      90,
+      91
+    ]
+  },
+  {
+    "id": "station-45",
+    "name": "موقف مساكن زينهم",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/KUwsBTbt68ZHSF6u7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      92,
+      93
+    ]
+  },
+  {
+    "id": "station-46",
+    "name": "موقف السيدة نفسية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/oe37YSTXA7TRCNJm7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      94,
+      95
+    ]
+  },
+  {
+    "id": "station-47",
+    "name": "موقف ميكروباص السيدة عائشة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/jU658y38rNXuTX1P7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      96,
+      97
+    ]
+  },
+  {
+    "id": "station-48",
+    "name": "موقف اتوبيس الاباجية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/4EzwEGE8TBCaXG4Q8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      98,
+      99
+    ]
+  },
+  {
+    "id": "station-49",
+    "name": "موقف اتوبيس القلعة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/7DMaekcA2BZp5rme9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      100,
+      101
+    ]
+  },
+  {
+    "id": "station-50",
+    "name": "موقف اتوبيسات جامع عمرو",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/iDkp66Ry9XH1mp746"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      102,
+      103
+    ]
+  },
+  {
+    "id": "station-51",
+    "name": "موقف اتوبيس أثر النبي",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/LxcWiafmaHuAuc6H9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      104,
+      105
+    ]
+  },
+  {
+    "id": "station-52",
+    "name": "موقف اتوبيس المطبعة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/5nMHwYwTy4HEysoQ6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      106,
+      107
+    ]
+  },
+  {
+    "id": "station-53",
+    "name": "موقف صقر قريش",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/ie8DMnKdBGw4qixz9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      108,
+      109
+    ]
+  },
+  {
+    "id": "station-54",
+    "name": "موقف شبرا الخيمة المؤسسة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/rYqnazGE7SFL3Toh6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      110,
+      111
+    ]
+  },
+  {
+    "id": "station-55",
+    "name": "موقف المؤسسة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/ReohE1LeLeqRMP4d8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      112,
+      113
+    ]
+  },
+  {
+    "id": "station-56",
+    "name": "موقف بيجام",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/SQyoDWbDsXBEJtmR7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      114,
+      115
+    ]
+  },
+  {
+    "id": "station-57",
+    "name": "موقف اتوبيس كوبرى عرابى",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/kSeMpcJoFRYPM6aSA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      116,
+      117
+    ]
+  },
+  {
+    "id": "station-58",
+    "name": "موقف مسطرد المؤسسة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/QJaqjgtckExNGkSA6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      118,
+      119
+    ]
+  },
+  {
+    "id": "station-59",
+    "name": "محطة أم بيومي",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/KWi5RLRqkZoHvAwz7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      120,
+      121
+    ]
+  },
+  {
+    "id": "station-60",
+    "name": "موقف اتوبيس مساكن الوحدة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/6SpUzkWha4Az6MQw9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      122,
+      123
+    ]
+  },
+  {
+    "id": "station-61",
+    "name": "موقف اتوبيس ابراهيم بك",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/FQdDw3MUnxeF2Jr59",
+      "https://maps.app.goo.gl/TraSKnRGkAA1chSa6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      124,
+      125,
+      126,
+      127
+    ]
+  },
+  {
+    "id": "station-63",
+    "name": "موقف اتوبيس مساكن اسكو",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/JEw93APeGPerMJwP9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      128,
+      129
+    ]
+  },
+  {
+    "id": "station-64",
+    "name": "موقف مسطرد الرئيسي",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/Uf9i3BnwzwU5zvsP9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      130,
+      131
+    ]
+  },
+  {
+    "id": "station-65",
+    "name": "موقف عبود",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/r52qG7jNhp75sWr26"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      132,
+      133
+    ]
+  },
+  {
+    "id": "station-66",
+    "name": "موقف السلام الجديد",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/JHD1n7qY5hEAP3i37"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      134,
+      135
+    ]
+  },
+  {
+    "id": "station-67",
+    "name": "موقف العاشر القديم",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/b3xGfhTEJiNUH74eA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      136,
+      137
+    ]
+  },
+  {
+    "id": "station-68",
+    "name": "موقف اتوبيس المظلات",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/4xk46p5R5ukA9hED7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      138,
+      139
+    ]
+  },
+  {
+    "id": "station-69",
+    "name": "موقف الزهور",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/uBkzUPoninWPUoFd9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      140,
+      141
+    ]
+  },
+  {
+    "id": "station-70",
+    "name": "موقف اتوبيس الزاوية الحمراء",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/icEUEzCScxCBUEvh6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      142,
+      143
+    ]
+  },
+  {
+    "id": "station-71",
+    "name": "موقف اتوبيس ابو وافية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/cv23opmAv6WHBVBs7"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      144,
+      145
+    ]
+  },
+  {
+    "id": "station-72",
+    "name": "موقف أتوبيس مسرة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/C5t8yrwiccfim1MNA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      146,
+      147
+    ]
+  },
+  {
+    "id": "station-73",
+    "name": "موقف دوران شبرا",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/1RKGexjXKXQpPd666"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      148,
+      149
+    ]
+  },
+  {
+    "id": "station-74",
+    "name": "محطة أتوبيس إمبابة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/1fPdRihVu45Nwpxi8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      150,
+      151
+    ]
+  },
+  {
+    "id": "station-75",
+    "name": "موقف اتوبيس وراق العرب",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/mXmt82L2tR2129vp8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      152,
+      153
+    ]
+  },
+  {
+    "id": "station-76",
+    "name": "موقف الوراق",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/S17EtLDowRCU6Ahb6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      154,
+      155
+    ]
+  },
+  {
+    "id": "station-77",
+    "name": "موقف اتوبيس ميدان لبنان",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/kx2d1BJMYsh4LJz56"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      156,
+      157
+    ]
+  },
+  {
+    "id": "station-78",
+    "name": "موقف اتوبيس بولاق الدكرور",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/LEdQw31kKWh1Nuy9A"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      158,
+      159
+    ]
+  },
+  {
+    "id": "station-79",
+    "name": "موقف الجيزة",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/EVr3U3UaX8svtdzL9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      160,
+      161
+    ]
+  },
+  {
+    "id": "station-80",
+    "name": "موقف اتوبيس المقياس",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/3jC8bdeHhnb6byGw8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      162,
+      163
+    ]
+  },
+  {
+    "id": "station-81",
+    "name": "موقف اتوبيس المنيب",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/rC91b3MRKodsztDq8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      164,
+      165
+    ]
+  },
+  {
+    "id": "station-82",
+    "name": "موقف المنيب ( التجمع الخامس)",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/BkXi5LH53drmofxr8",
+      "https://maps.app.goo.gl/VYya7BwLvXG9PR1H8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      166,
+      167,
+      168
+    ]
+  },
+  {
+    "id": "station-83",
+    "name": "موقف اتوبيس العمرانية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/GY2JvzCZNWsif3EK6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      169,
+      170
+    ]
+  },
+  {
+    "id": "station-84",
+    "name": "موقف اتوبيس المريوطية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/AejC3tGQ26PH171R6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      171,
+      172
+    ]
+  },
+  {
+    "id": "station-85",
+    "name": "موقف مشعل",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/tzAkmRunuxbZUAGV6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      173,
+      174
+    ]
+  },
+  {
+    "id": "station-86",
+    "name": "موقف الهرم مريوطية",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/tCjVEYeY2PRCi6nPA"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      175,
+      176
+    ]
+  },
+  {
+    "id": "station-87",
+    "name": "موقف اتوبيس هضبة الاهرام",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/qj5mNwNuAy3GjfoZ8"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      177,
+      178
+    ]
+  },
+  {
+    "id": "station-88",
+    "name": "موقف الحصري",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/ZuASw6HWnCvZFkrT9"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      179,
+      180
+    ]
+  },
+  {
+    "id": "station-89",
+    "name": "موقف اتوبيس ٦ اكتوبر ( السوق القديم )",
+    "aliases": [],
+    "links": [
+      "https://maps.app.goo.gl/gpCbQEtE3DrVnAsT6"
+    ],
+    "latitude": null,
+    "longitude": null,
+    "sourceRows": [
+      181,
+      182
+    ]
+  }
+]
